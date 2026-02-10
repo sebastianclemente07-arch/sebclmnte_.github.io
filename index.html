@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Valentine?</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(#ffe6f0, #ffd1e4);
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    color: #ff4f8b;
+    text-shadow: 0 2px 0 #ffffff;
+  }
+
+  .cat-box {
+    width: 220px;
+    margin: 10px 0;
+  }
+
+  .cat-box img {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .buttons {
+    margin-top: 15px;
+  }
+
+  #yes {
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4f8b;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #no {
+    position: absolute;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #b0b0b0;
+    color: white;
+    cursor: pointer;
+  }
+
+  #persuade {
+    margin-top: 10px;
+    min-height: 24px;
+    color: #ff4f8b;
+    font-weight: 600;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 26px;
+    animation: float 4s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+  }
+</style>
+</head>
+<body>
+
+<div id="main">
+  <h1>Will you be my Valentine? 💌</h1>
+
+  <div class="cat-box">
+    <img src="https://media.giphy.com/media/l0ExncehJzexFpRHq/giphy.gif" alt="sad snoopy" />
+  </div>
+
+  <div id="persuade">Click "No" if you dare… 🐾</div>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+const persuadeText = document.getElementById("persuade");
+const main = document.getElementById("main");
+
+// Phrases to persuade the user
+const messages = [
+  "pretty please?",
+  "iyakk na ko oh",
+  "sigee na please",
+  "promisee sasaya ka",
+  "ayaw mo?",
+  "wag naman",
+  "baka naman",
+  "Isang yes lang dyan ohh",
+  "ayaw mo? tapon ko to",
+  "sure ka?",
+  "sayangg to",
+  "mag yyes na yann!!",
+  "one yes, won't hurt right?",
+  "say yes?",
+  "kikiligin ako lalo pag nag yes ka",
+  "payag ka na pleasee",
+  "yes or yes?",
+  "wehh",
+  "AYANNN NA"
+];
+
+// Snoopy sad gifs for reactions
+const snoopySad = [
+  "https://media.giphy.com/media/l0ExncehJzexFpRHq/giphy.gif",
+  "https://media.giphy.com/media/3o6ZtaO9BZHcOjmErm/giphy.gif",
+  "https://media.giphy.com/media/3o6ZsXz7X5JXfhy1mU/giphy.gif",
+  "https://media.giphy.com/media/3o7qDEq2bMbcbPRQ2c/giphy.gif",
+  "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif"
+];
+
+// Happy Snoopy gif for final Yes screen
+const snoopyHappy = "https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif";
+
+let noCount = 0;
+
+noButton.addEventListener("mouseover", moveNo);
+noButton.addEventListener("click", moveNo);
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+
+  if (noCount < messages.length) {
+    persuadeText.textContent = messages[noCount];
+  } else {
+    noButton.textContent = "sorry, something went wrong. please press the 'yes' button.";
+  }
+
+  const catImg = document.querySelector(".cat-box img");
+  if (catImg) {
+    catImg.src = snoopySad[noCount % snoopySad.length];
+  }
+
+  noCount++;
+
+  let currentSize = parseInt(window.getComputedStyle(yesButton).fontSize);
+  yesButton.style.fontSize = (currentSize + 8) + "px";
+
+  if (currentSize > 180) {
+    yesButton.style.width = "100vw";
+    yesButton.style.height = "100vh";
+  }
+}
+
+yesButton.addEventListener("click", function() {
+  main.innerHTML = `
+    <h1>YEHEYY ME ONE HAPPY BOYFRIENDD!! I LOVEE YOUU BABYY^^ 💖</h1>
+    <div class="cat-box">
+      <img src="${snoopyHappy}" alt="happy snoopy" />
+    </div>
+  `;
+});
+
+// floating hearts
+for (let i = 0; i < 18; i++) {
+  const heart = document.createElement("div");
+  heart.textContent = "💗";
+  heart.className = "floating-heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 4 + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
